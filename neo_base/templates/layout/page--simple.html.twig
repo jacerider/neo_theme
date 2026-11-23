@@ -1,0 +1,53 @@
+{#
+/**
+ * @file
+ * A page with a simple header bar in place of the site header and footer.
+ *
+ * Used where the page should hold the visitor's attention: the cart and
+ * checkout, when neo_commerce's simple layout settings are on. Any module can
+ * opt a page in by adding the `page__simple` suggestion and setting
+ * `simple_layout` in its preprocess.
+ *
+ * Available variables, beyond page.html.twig's:
+ * - logo: the theme logo, as an image render array.
+ * - simple_back_label: the back link's text, e.g. "Continue shopping".
+ * - simple_back_url: where the back link goes.
+ *
+ * @see template_preprocess_page()
+ * @see neo_base_preprocess_page()
+ */
+#}
+{%
+  set page_classes = [
+    'section',
+    'page',
+    'page--simple',
+    'flex',
+    'flex-col',
+    'min-h-displace',
+  ]
+%}
+<div{{ attributes.addClass(page_classes) }}>
+  <header class="page--simple__header sticky top-0 z-20 border-b bg-base-0">
+    <div class="container-content flex items-center justify-between gap-4 py-4">
+      {% if logo %}
+        <a href="{{ path('<front>') }}" class="page--simple__logo block" rel="home">{{ logo }}</a>
+      {% endif %}
+      {% if simple_back_label and simple_back_url %}
+        <a href="{{ simple_back_url }}" class="page--simple__back inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest">
+          {{ icon('chevron-left')|icon_only }}{{ simple_back_label }}
+        </a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="section main grow bg-default" role="main">
+    <a id="main-content" tabindex="-1"></a>
+    {{ page.status }}
+    {% block content %}
+      <div class="container-content">
+        {{ page.content }}
+      </div>
+    {% endblock %}
+  </main>
+</div>

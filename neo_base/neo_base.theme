@@ -747,17 +747,35 @@ function neo_base_preprocess_page(array &$variables) {
     case 'user.pass':
     case 'user.reset.form':
       $variables['attributes']['class'][] = 'user--auth';
-      $uri = $variables['base_path'] . $variables['directory'] . '/logo.svg';
-      if (!file_exists(ltrim($uri, '/'))) {
-        $uri = $variables['base_path'] . $variables['directory'] . '/logo.png';
-      }
-      if (file_exists(ltrim($uri, '/'))) {
-        $variables['logo'] = [
-          '#theme' => 'image',
-          '#uri' => $uri,
-        ];
-      }
+      neo_base_page_logo($variables);
       break;
+  }
+  // A module that puts a page on page--simple.html.twig sets this flag in
+  // its own preprocess, which runs before the theme's.
+  if (!empty($variables['simple_layout'])) {
+    neo_base_page_logo($variables);
+  }
+}
+
+/**
+ * Adds the theme logo to page variables, as the auth and simple pages print.
+ *
+ * @param array $variables
+ *   The page variables.
+ */
+function neo_base_page_logo(array &$variables): void {
+  if (isset($variables['logo'])) {
+    return;
+  }
+  $uri = $variables['base_path'] . $variables['directory'] . '/logo.svg';
+  if (!file_exists(ltrim($uri, '/'))) {
+    $uri = $variables['base_path'] . $variables['directory'] . '/logo.png';
+  }
+  if (file_exists(ltrim($uri, '/'))) {
+    $variables['logo'] = [
+      '#theme' => 'image',
+      '#uri' => $uri,
+    ];
   }
 }
 
