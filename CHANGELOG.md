@@ -1,5 +1,17 @@
 # Changelog
 
+## A page opened at an anchor lands below the fixed header
+
+**Opening a page with a fragment (`/galleria#gallery`) put its target under the fixed header.**
+`scroll-mt-neo` reserves the header's height above an anchor through
+`--neo-displace-offset-top`, which `neo_base/displace` sets once it has measured the
+`[data-neo-offset-top]` elements. The browser scrolls to the fragment as soon as the target is
+parsed, before that, so the margin had no header in it and nothing scrolled again. `displace`
+now scrolls the fragment's target into view again once the offsets are known, and once more
+when the page has loaded, unless the visitor has already scrolled (a wheel, touch, key or
+pointer press since the script started). A page without a fragment, or whose fragment names no
+element, is left alone; in-page anchor clicks are unaffected.
+
 ## neo_base displace and sticky no longer require jQuery
 
 **`neo_base/displace` and `neo_base/sticky` no longer declare `core/jquery`.**

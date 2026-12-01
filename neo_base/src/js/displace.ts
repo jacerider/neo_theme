@@ -203,6 +203,47 @@
 
   const handleResize = debounce(displace, 200) as () => void;
 
+  /**
+   * Whether the visitor has scrolled the page themselves since it started.
+   *
+   * Recorded from the moment this script runs, so a fragment scroll is only
+   * ever re-applied to a page nobody has moved yet.
+   */
+  let visitorScrolled = false;
+  ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((type) => {
+    window.addEventListener(type, () => {
+      visitorScrolled = true;
+    }, {passive: true, once: true});
+  });
+
+  /**
+   * Scrolls the URL's fragment target into view again, offsets now known.
+   *
+   * A page opened with a fragment (`/galleria#gallery`) is scrolled by the
+   * browser as soon as the target is parsed, before this script has measured
+   * the fixed header, so `scroll-mt-neo` (which reads the offset) applied a
+   * margin with no header in it and the target landed under the header.
+   * Scrolling again once the offsets exist puts it where the margin says.
+   * Nothing happens without a fragment, without its target, or once the
+   * visitor has scrolled.
+   */
+  function reapplyFragmentScroll(): void {
+    if (visitorScrolled || location.hash.length < 2) {
+      return;
+    }
+    let id = location.hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    }
+    catch {
+      // A malformed escape: look the raw fragment up instead.
+    }
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({block: 'start', behavior: 'instant' as ScrollBehavior});
+    }
+  }
+
   if (hasDrupalDisplace) {
     onViewportOffsetChange(() => {
       displace();
@@ -230,6 +271,13 @@
         window.addEventListener('resize', handleResize);
       }
       displace();
+      // The offsets exist now: put a fragment target the browser scrolled to
+      // too early where its scroll margin says. Again once the page has
+      // loaded, since images above the target can still move it.
+      reapplyFragmentScroll();
+      if (document.readyState !== 'complete') {
+        window.addEventListener('load', reapplyFragmentScroll, {once: true});
+      }
     },
   };
 
