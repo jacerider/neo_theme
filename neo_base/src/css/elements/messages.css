@@ -6,7 +6,7 @@
 */
 
 .messages {
-  @apply relative border-t-4 border-base-500 bg-base-100 text-xs text-base-900 shadow-md;
+  @apply relative border-t-4 border-neutral-500 bg-neutral-100 text-xs text-neutral-900 shadow-md;
 
   &:last-child {
     @apply rounded-b;
@@ -27,12 +27,12 @@
     &:before {
       --icon-display: flex;
       /* Below line had important tag */
-      @apply absolute left-1 top-1 bottom-1 mr-2 flex min-h-8 w-8 items-center justify-center rounded text-lg icon-info-circle text-base-500-content bg-base-500;
+      @apply absolute left-1 top-1 bottom-1 mr-2 flex min-h-8 w-8 items-center justify-center rounded text-lg icon-info-circle text-neutral-500-content bg-neutral-500;
     }
   }
 
   a {
-    @apply font-bold text-base-700 hover:text-base-900;
+    @apply font-bold text-neutral-700 hover:text-neutral-900;
   }
 
   &.messages--status {

@@ -3,18 +3,18 @@
 {%
   set classes = [
     neo_style == 'default' ? 'flex items-center gap-2',
-    neo_style == 'sticky' ? 'sticky bottom-0 bg-base-100 z-10',
+    neo_style == 'sticky' ? 'sticky bottom-0 bg-neutral-100 z-10',
   ]
 %}
 
 {%
   set inner_classes = [
-    neo_style == 'sticky' ? 'flex items-center gap-2 relative z-10 p-form-item border border-base-200 rounded',
+    neo_style == 'sticky' ? 'flex items-center gap-2 relative z-10 p-form-item border border-neutral-200 rounded',
   ]
 %}
 
 {% if neo_style == 'sticky' %}
-  {% set end = '<div class="absolute top-full left-0 z-0 w-full bg-base-0 h-4 pointer-events-none"></div>' %}
+  {% set end = '<div class="absolute top-full left-0 z-0 w-full bg-neutral-0 h-4 pointer-events-none"></div>' %}
   {#
     Held against the bottom of the viewport, so it displaces that edge for
     anything else that wants to sit there -- the sticky table scrollbar, above
@@ -26,6 +26,6 @@
 
 {% block end %}
   {% if neo_style == 'sticky' %}
-    <div class="absolute top-full left-0 z-0 w-full bg-base-0 h-form-item pointer-events-none"></div>
+    <div class="absolute top-full left-0 z-0 w-full bg-neutral-0 h-form-item pointer-events-none"></div>
   {% endif %}
 {% endblock %}

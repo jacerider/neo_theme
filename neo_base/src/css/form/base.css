@@ -152,7 +152,7 @@
     --form-item-border: var(--form-item-border-invalid);
     --form-item-border-hover: var(--form-item-border-invalid);
     --form-item-border-focus: var(--form-item-border-invalid);
-    --form-item-base: var(--form-item-base-invalid);
+    --form-item-neutral: var(--form-item-neutral-invalid);
     --form-item-ring: var(--form-item-ring-invalid);
     /* One step up from the resting width. The field reads as flagged before any
        colour is resolved, which is what keeps this legible for a reader who

@@ -412,10 +412,10 @@ function neo_base_preprocess_input__submit(array &$variables) {
       case 'outline':
         $style[] = "
           --btn-bg-transparent: transparent;
-          --btn-bg-color-hover: var(--btn-bg-color, rgb(var(--color-base-500)));
-          --btn-border-color: var(--btn-bg-color, rgb(var(--color-base-500)));
-          --btn-border-color-hover: var(--btn-bg-color, rgb(var(--color-base-500)));
-          --btn-content-color: var(--btn-bg-color, rgb(var(--color-base-500)));
+          --btn-bg-color-hover: var(--btn-bg-color, rgb(var(--color-neutral-500)));
+          --btn-border-color: var(--btn-bg-color, rgb(var(--color-neutral-500)));
+          --btn-border-color-hover: var(--btn-bg-color, rgb(var(--color-neutral-500)));
+          --btn-content-color: var(--btn-bg-color, rgb(var(--color-neutral-500)));
         ";
         break;
 
@@ -443,10 +443,10 @@ function neo_base_preprocess_input__submit(array &$variables) {
         $style[] = "
           --btn-bg-transparent: transparent;
           --btn-bg-color-hover: transparent;
-          --btn-content-color: var(--btn-bg-color, rgb(var(--color-base-500)));
-          --btn-content-color-hover: var(--btn-bg-color, rgb(var(--color-base-500)));
+          --btn-content-color: var(--btn-bg-color, rgb(var(--color-neutral-500)));
+          --btn-content-color-hover: var(--btn-bg-color, rgb(var(--color-neutral-500)));
           --btn-border-color: transparent;
-          --btn-border-color-hover: var(--btn-line-color, var(--btn-bg-color, rgb(var(--color-base-500))));
+          --btn-border-color-hover: var(--btn-line-color, var(--btn-bg-color, rgb(var(--color-neutral-500))));
           --btn-text-decoration-hover: none;
         ";
         break;

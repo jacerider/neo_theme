@@ -70,7 +70,7 @@
                   ]
                 %}
               {% endif %}
-              <th{{ column.attributes.addClass(column_classes, 'bg-base-100 border border-base-300 font-light text-xs px-4 py-3 text-base-600 text-left whitespace-nowrap').setAttribute('scope', 'col') }}>
+              <th{{ column.attributes.addClass(column_classes, 'bg-neutral-100 border border-neutral-300 font-light text-xs px-4 py-3 text-neutral-600 text-left whitespace-nowrap').setAttribute('scope', 'col') }}>
                 {%- if column.wrapper_element -%}
                   <{{ column.wrapper_element }}>
                     {%- if column.url -%}
@@ -91,9 +91,9 @@
           </tr>
         </thead>
       {% endif %}
-      <tbody class="bg-base-0">
+      <tbody class="bg-neutral-0">
         {% for row in rows %}
-          <tr{{ row.attributes.addClass('border border-base-200 hover:bg-base-50 transition') }}>
+          <tr{{ row.attributes.addClass('border border-neutral-200 hover:bg-neutral-50 transition') }}>
             {% set count = 0 %}
             {% for key, column in row.columns %}
               {% if column.default_classes %}
@@ -107,7 +107,7 @@
                   {% set column_classes = column_classes|merge(['views-field-' ~ field]) %}
                 {% endfor %}
               {% endif %}
-              <td{{ column.attributes.addClass(column_classes, 'p-4 text-base-50-content') }}>
+              <td{{ column.attributes.addClass(column_classes, 'p-4 text-neutral-50-content') }}>
                 {%- if column.wrapper_element -%}
                   <{{ column.wrapper_element }}>
                   {% for content in column.content %}

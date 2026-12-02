@@ -1,5 +1,28 @@
 # Changelog
 
+## The `base` palette is `neutral`, and so are the form field colours (with neo_color 2.0)
+
+**Breaking.** neo_color 2.0 renamed its `base` palette and scheme role to `neutral` and generates
+no `base-*` utilities. neo_base, neo_back and neo_front move with it (`bg-neutral-0`,
+`text-neutral-900`, `--color-neutral-*`), including the install templates sites copy.
+
+- **The form field colour family is renamed `form-item-neutral`:** `--form-item-base*` is
+  `--form-item-neutral*`, `--color-form-item-base*` is `--color-form-item-neutral*`, the
+  `bg-form-item-base-50` style classes are `bg-form-item-neutral-50`, and the
+  `form-item-base-<color>` utility is `form-item-neutral-<color>`. A site that sets
+  `--form-item-base` or uses those classes must rename them;
+  `drush neo:color:migrate-neutral` does it.
+- **Bare `text-base` is Tailwind's 1rem again,** so each one was read in context:
+  - Kept as the size where it was written as one: the `md` step of the legend size ladder in
+    neo_back's `details--group` and `fieldset--group` (those legends now get 1rem), and the
+    maintenance page lead.
+  - Rewritten to `text-neutral`, the colour it has always rendered, everywhere else (body ink,
+    tabs, labels, table cells, fieldsets).
+  - Removed from the dialog button pane, where `text-primary-content` always overrode it.
+- `hover:text-base-content-100` in neo_base's mini pager, a class that never existed, is
+  `hover:text-neutral-100-content`, the ink for the `hover:bg-neutral-100` beside it.
+- Needs neo_color 2.0.
+
 ## A page opened at an anchor lands below the fixed header
 
 **Opening a page with a fragment (`/galleria#gallery`) put its target under the fixed header.**

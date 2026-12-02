@@ -1,7 +1,7 @@
 .permissions {
   td {
     &.module {
-      @apply bg-base-100 text-base-500 font-bold;
+      @apply bg-neutral-100 text-neutral-500 font-bold;
     }
   }
 
@@ -18,7 +18,7 @@
     }
 
     .description {
-      @apply text-2xs text-base-500;
+      @apply text-2xs text-neutral-500;
     }
   }
 

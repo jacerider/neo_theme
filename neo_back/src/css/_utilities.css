@@ -14,7 +14,7 @@
    its `rounded-sm` after this definition whatever this one says, so the card's
    radius is a plain rule in base-back.css instead. */
 @utility card {
-  @apply block border border-base-200/70 bg-default;
+  @apply block border border-neutral-200/70 bg-default;
   box-shadow: var(--neo-lift-1);
 }
 

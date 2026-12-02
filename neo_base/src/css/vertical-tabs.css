@@ -66,11 +66,11 @@
 }
 
 .vertical-tabs__menu {
-  @apply -mr-5 w-4/12 border border-form-item-base-200 bg-form-item-base-100 py-3 pr-5;
+  @apply -mr-5 w-4/12 border border-form-item-neutral-200 bg-form-item-neutral-100 py-3 pr-5;
 }
 
 .vertical-tabs__menu-item {
-  @apply mx-3 text-base;
+  @apply mx-3 text-neutral;
 
   /* The selected tab says where you are, the way the admin toolbar marks the
      section you are in: a surface raised off the track, the label in the
@@ -84,7 +84,7 @@
      `form-item-focus` draws, which composes it, still shows. */
   &.is-selected {
     .vertical-tabs__menu-link {
-      @apply z-20 bg-form-item-base p-3 text-primary shadow;
+      @apply z-20 bg-form-item-neutral p-3 text-primary shadow;
       --tw-shadow:
         0 1px 2px -1px rgb(var(--color-shadow-500) / 0.14),
         0 3px 8px -2px rgb(var(--color-shadow-500) / 0.12);
@@ -109,7 +109,7 @@
    tab and into the new one, a background drifting between tabs beside the
    marker that is meant to be the one thing that moves. */
 .vertical-tabs__menu-link {
-  @apply form-item-focus relative block rounded-md p-3 text-form-item-label transition-colors hover:bg-form-item-base-200 hover:text-form-item-label;
+  @apply form-item-focus relative block rounded-md p-3 text-form-item-label transition-colors hover:bg-form-item-neutral-200 hover:text-form-item-label;
   transition-property: color;
 }
 
@@ -126,7 +126,7 @@
 }
 
 .vertical-tabs__panes {
-  @apply w-full border border-form-item-base-200 bg-form-item-base-50 px-form-item;
+  @apply w-full border border-form-item-neutral-200 bg-form-item-neutral-50 px-form-item;
 }
 
 .vertical-tabs__pane {
@@ -146,10 +146,10 @@
    off whether the JS actually took over rather than off a breakpoint this file
    would have to keep in step with core's. */
 .vertical-tabs__pane-fallback:not(.vertical-tabs__pane) {
-  @apply mb-3 rounded border border-form-item-base-200 bg-default py-0 last:mb-0;
+  @apply mb-3 rounded border border-form-item-neutral-200 bg-default py-0 last:mb-0;
 
   > summary {
-    @apply flex cursor-pointer list-none items-center gap-2 rounded bg-form-item-base-50 p-form-item text-form-item-label;
+    @apply flex cursor-pointer list-none items-center gap-2 rounded bg-form-item-neutral-50 p-form-item text-form-item-label;
 
     /* The native marker is removed twice over: `list-none` covers the standards
        path, `::-webkit-details-marker` the one Safari still uses. */
@@ -164,7 +164,7 @@
 
   &[open] {
     > summary {
-      @apply rounded-b-none border-b border-form-item-base-200;
+      @apply rounded-b-none border-b border-form-item-neutral-200;
 
       &::before {
         @apply rotate-90;

@@ -32,17 +32,17 @@
       <th class="description visually-hidden priority-low">{{ 'Description'|t }}</th>
     </tr>
   </thead>
-  <tbody class="bg-base-0">
+  <tbody class="bg-neutral-0">
     {% for module in modules %}
       {% set zebra = cycle(['odd', 'even'], loop.index0) %}
-      <tr{{ module.attributes.addClass(zebra, 'hover:bg-base-50 transition') }}>
-        <td class="p-4 border checkbox border-base-100 text-base">
+      <tr{{ module.attributes.addClass(zebra, 'hover:bg-neutral-50 transition') }}>
+        <td class="p-4 border checkbox border-neutral-100 text-neutral">
           {{ module.checkbox }}
         </td>
-        <td class="p-4 font-bold border module border-base-100 text-base whitespace-nowrap">
+        <td class="p-4 font-bold border module border-neutral-100 text-neutral whitespace-nowrap">
           <label id="{{ module.id }}" for="{{ module.enable_id }}" class="module-name table-filter-text-source">{{ module.name }}</label>
         </td>
-        <td class="w-full p-4 text-sm border description expand priority-low border-base-100 text-base">
+        <td class="w-full p-4 text-sm border description expand priority-low border-neutral-100 text-neutral">
           <details class="js-form-wrapper form-wrapper" id="{{ module.enable_id }}-description">
             <summary aria-controls="{{ module.enable_id }}-description" role="button" aria-expanded="false"><span class="text module-description">{{ module.description }}</span></summary>
             <div class="details-wrapper">

@@ -7,11 +7,11 @@
 }
 
 .field-option {
-  @apply overflow-hidden rounded border-base-300 p-0 transition hover:border-primary-500 hover:shadow form-item-focus;
+  @apply overflow-hidden rounded border-neutral-300 p-0 transition hover:border-primary-500 hover:shadow form-item-focus;
 
   &.focus,
   &.selected {
-    @apply border-base-300 outline-none ring ring-primary-600 ring-offset-2 transition;
+    @apply border-neutral-300 outline-none ring ring-primary-600 ring-offset-2 transition;
 
     .field-option__thumb {
       @apply bg-primary-500 text-primary-500-content;
@@ -56,7 +56,7 @@
 }
 
 .subfield-option {
-  @apply overflow-hidden rounded border-base-300 transition hover:border-primary-500 hover:shadow form-item-focus m-0;
+  @apply overflow-hidden rounded border-neutral-300 transition hover:border-primary-500 hover:shadow form-item-focus m-0;
 
   input {
     @apply hidden;
@@ -73,7 +73,7 @@
   }
 
   li {
-    @apply text-base-400 text-xs;
+    @apply text-neutral-400 text-xs;
   }
 }
 

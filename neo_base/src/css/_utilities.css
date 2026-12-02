@@ -18,14 +18,14 @@
   --subtitle-min: var(--text-sm);
 
   /* Colors */
-  --color-site: rgb(var(--color-base-950));
+  --color-site: rgb(var(--color-neutral-950));
   --color-form-item-primary: var(--form-item-primary);
   --color-form-item-primary-active: var(--form-item-primary-active);
   --color-form-item-primary-content: var(--form-item-primary-content);
-  --color-form-item-base: var(--form-item-base);
-  --color-form-item-base-50: var(--form-item-base-50);
-  --color-form-item-base-100: var(--form-item-base-100);
-  --color-form-item-base-200: var(--form-item-base-200);
+  --color-form-item-neutral: var(--form-item-neutral);
+  --color-form-item-neutral-50: var(--form-item-neutral-50);
+  --color-form-item-neutral-100: var(--form-item-neutral-100);
+  --color-form-item-neutral-200: var(--form-item-neutral-200);
   --color-form-item-accent: var(--form-item-accent);
   --color-form-item-content: var(--form-item-content);
   --color-form-item-label: var(--form-item-label);
@@ -35,15 +35,15 @@
   --color-form-item-help-icon-border: var(--form-item-help-icon-border);
   --color-form-item-help-icon-bg: var(--form-item-help-icon-bg);
   --color-form-item-invalid: var(--form-item-invalid);
-  --color-form-item-base-invalid: var(--form-item-base-invalid);
+  --color-form-item-neutral-invalid: var(--form-item-neutral-invalid);
   --color-form-item-border-invalid: var(--form-item-border-invalid);
   --color-form-item-range-track: var(--form-item-range-track);
   --color-form-item-range-thumb: var(--form-item-range-thumb);
-  --color-bg-default: rgb(var(--color-base-0));
-  --color-text-default: rgb(var(--color-base-0-content));
-  --color-border-default: rgb(var(--color-base-200));
-  --background-color-default: rgb(var(--color-base-0));
-  --text-color-default: rgb(var(--color-base-0-content));
+  --color-bg-default: rgb(var(--color-neutral-0));
+  --color-text-default: rgb(var(--color-neutral-0-content));
+  --color-border-default: rgb(var(--color-neutral-200));
+  --background-color-default: rgb(var(--color-neutral-0));
+  --text-color-default: rgb(var(--color-neutral-0-content));
 
   /* Spacing */
   --spacing-container: calc(var(--spacing) * 4);
@@ -63,27 +63,27 @@
   --form-spacing: '0';
   --form-item-spacing: calc(var(--spacing) * 4);
   --form-item-border-width: 2px;
-  --form-item-border: rgba(var(--color-base-300));
-  --form-item-border-hover: rgba(var(--color-base-400));
-  --form-item-border-focus: rgba(var(--color-base-400));
+  --form-item-border: rgba(var(--color-neutral-300));
+  --form-item-border-hover: rgba(var(--color-neutral-400));
+  --form-item-border-focus: rgba(var(--color-neutral-400));
   --form-item-border-radius: var(--radius-sm);
   --form-item-primary: rgb(var(--color-primary-500));
   --form-item-primary-active: rgb(var(--color-primary-600));
   --form-item-primary-content: rgb(var(--color-primary-500-content));
-  --form-item-base: rgb(var(--color-base-0));
-  --form-item-base-50: rgb(var(--color-base-50));
-  --form-item-base-100: rgb(var(--color-base-100));
-  --form-item-base-200: rgb(var(--color-base-200));
-  --form-item-accent: rgb(var(--color-base-300));
-  --form-item-content: rgb(var(--color-base-900));
-  --form-item-label: rgb(var(--color-base-600));
-  --form-item-placeholder: rgb(var(--color-base-600));
-  /* base-500, not base-400. A description is set small and light, and at 400 on
+  --form-item-neutral: rgb(var(--color-neutral-0));
+  --form-item-neutral-50: rgb(var(--color-neutral-50));
+  --form-item-neutral-100: rgb(var(--color-neutral-100));
+  --form-item-neutral-200: rgb(var(--color-neutral-200));
+  --form-item-accent: rgb(var(--color-neutral-300));
+  --form-item-content: rgb(var(--color-neutral-900));
+  --form-item-label: rgb(var(--color-neutral-600));
+  --form-item-placeholder: rgb(var(--color-neutral-600));
+  /* neutral-500, not neutral-400. A description is set small and light, and at 400 on
      a light surface it lands just over the AA floor — passing, but thin enough
      to be hard work. This matters more than it used to: a description is no
      longer always hidden behind a tooltip (see neo_tooltip's description_mode),
      so it is text people actually read. */
-  --form-item-description: rgb(var(--color-base-500));
+  --form-item-description: rgb(var(--color-neutral-500));
   /* Typography tokens, so `form-description` can be tuned per site the way
      `form-label` already can. */
   --form-item-description-font-size: var(--text-xs);
@@ -100,7 +100,7 @@
   --form-item-help-icon-size: 1.0625rem;
   --form-item-help-icon-font-size: var(--text-3xs);
   --form-item-help-icon-border: var(--form-item-border);
-  --form-item-help-icon-bg: var(--form-item-base);
+  --form-item-help-icon-bg: var(--form-item-neutral);
   /* The pointer target, which is larger than the badge and contributes nothing
      to layout — see `form-label-help`. */
   --form-item-help-icon-target: 2rem;
@@ -118,7 +118,7 @@
      separate them; see `.form-item--error` in form/base.css. */
   --form-item-border-invalid: rgb(var(--color-alert-500));
   --form-item-ring-invalid: rgb(var(--color-alert-600));
-  --form-item-base-invalid: rgb(var(--color-alert-50));
+  --form-item-neutral-invalid: rgb(var(--color-alert-50));
   --form-item-invalid: rgb(var(--color-alert-600));
   /* One step up from the resting 2px. Stated absolutely, not derived: the
      invalid rule feeds this back into `--form-item-border-width`, and a
@@ -128,7 +128,7 @@
   --form-item-border-width-invalid: 3px;
   /* Range. `appearance: none` in form/range.css gives up the native control, so
      the track and thumb are drawn from these. */
-  --form-item-range-track: var(--form-item-base-200);
+  --form-item-range-track: var(--form-item-neutral-200);
   --form-item-range-thumb: var(--form-item-primary);
   --form-item-range-track-size: 0.375rem;
   --form-item-range-thumb-size: 1rem;
@@ -138,10 +138,10 @@
   --btn-font-size: var(--text-md);
   --btn-border-width: 2px;
   --btn-border-radius: var(--radius-md);
-  --btn-bg-color: rgb(var(--color-base-500));
-  --btn-bg-color-hover: rgb(var(--color-base-700));
-  --btn-content-color: rgb(var(--color-base-500-content));
-  --btn-content-color-hover: rgb(var(--color-base-700-content));
+  --btn-bg-color: rgb(var(--color-neutral-500));
+  --btn-bg-color-hover: rgb(var(--color-neutral-700));
+  --btn-content-color: rgb(var(--color-neutral-500-content));
+  --btn-content-color-hover: rgb(var(--color-neutral-700-content));
   --btn-border-color: transparent;
   --btn-border-color-hover: transparent;
   --btn-text-transform: none;
@@ -476,10 +476,10 @@
   /* --btn-line-color is the text-grade pick: on colorized schemes the base
      button background can sit close to the surface (fine behind a label, not
      as a label), so outline/text variants prefer it when a scheme defines it. */
-  --btn-border-color: var(--btn-line-color, var(--btn-bg-color, rgb(var(--color-base-500))));
-  --btn-border-color-hover: var(--btn-bg-color-hover, rgb(var(--color-base-500)));
-  --btn-content-color: var(--btn-line-color, var(--btn-bg-color, rgb(var(--color-base-500))));
-  /* --btn-content-color-hover: var(--btn-content-color-hover, rgb(var(--color-base-500))); */
+  --btn-border-color: var(--btn-line-color, var(--btn-bg-color, rgb(var(--color-neutral-500))));
+  --btn-border-color-hover: var(--btn-bg-color-hover, rgb(var(--color-neutral-500)));
+  --btn-content-color: var(--btn-line-color, var(--btn-bg-color, rgb(var(--color-neutral-500))));
+  /* --btn-content-color-hover: var(--btn-content-color-hover, rgb(var(--color-neutral-500))); */
 }
 
 @utility btn-outline-* {
@@ -551,7 +551,7 @@
      arbitrary one — without every variant having to restate it. The variants
      set `--btn-content-color*` after this utility is applied, and `var()`
      resolves against the final computed value, so the order is not a problem. */
-  --btn-border-color-hover: var(--btn-content-color-hover, var(--btn-content-color, rgb(var(--color-base-500))));
+  --btn-border-color-hover: var(--btn-content-color-hover, var(--btn-content-color, rgb(var(--color-neutral-500))));
   --btn-decoration: var(--btn-text-decoration, none);
   --btn-decoration-hover: var(--btn-text-decoration-hover, none);
 }
@@ -592,10 +592,10 @@
   }
 }
 
-@utility form-item-base-* {
+@utility form-item-neutral-* {
   &,
   form {
-    --form-item-base: --value(--color-*, [color]) !important;
+    --form-item-neutral: --value(--color-*, [color]) !important;
   }
 }
 
@@ -840,7 +840,7 @@
 }
 
 @utility form-item-bg {
-  background-color: var(--form-item-base);
+  background-color: var(--form-item-neutral);
   color: var(--form-item-content);
 
   &::placeholder {
@@ -890,7 +890,7 @@
     outline: 2px solid transparent;
     outline-offset: 2px;
     --tw-ring-offset-width: var(--form-item-ring-offset, 2px);
-    --tw-ring-offset-shadow: 0 0 0 var(--tw-ring-offset-width) var(--form-item-base);
+    --tw-ring-offset-shadow: 0 0 0 var(--tw-ring-offset-width) var(--form-item-neutral);
     --tw-ring-shadow: 0 0 0 calc(var(--form-item-ring-width, 3px) + var(--tw-ring-offset-width)) var(--form-item-ring);
     box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }

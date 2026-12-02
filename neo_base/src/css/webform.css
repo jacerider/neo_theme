@@ -1,5 +1,5 @@
 a.button.button-webform-table-setting {
-  @apply inline-block text-base-100-content/60 hover:text-base-100-content mb-0 rounded-t px-2 py-1 text-xs transition-opacity;
+  @apply inline-block text-neutral-100-content/60 hover:text-neutral-100-content mb-0 rounded-t px-2 py-1 text-xs transition-opacity;
   /* float: none; */
   margin: calc(var(--spacing) * 4.5) 0 0 auto;
   text-align: right;
@@ -13,7 +13,7 @@ a.button.button-webform-table-setting {
 .webform-results {
 
   > div:not(.table--wrapper) {
-    @apply bg-base-0 border my-form-item text-xs p-2 rounded;
+    @apply bg-neutral-0 border my-form-item text-xs p-2 rounded;
 
     & + form {
       margin-top: 0;
@@ -22,7 +22,7 @@ a.button.button-webform-table-setting {
 }
 
 .webform-filter-form + div {
-  @apply bg-base-0 border my-form-item text-xs p-2 rounded;
+  @apply bg-neutral-0 border my-form-item text-xs p-2 rounded;
 
   & + form {
     margin-top: 0;

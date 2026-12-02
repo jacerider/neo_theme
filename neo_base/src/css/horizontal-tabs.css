@@ -1,21 +1,21 @@
 .horizontal-tabs {
   .horizontal-tabs-list {
-    @apply card relative z-10 flex items-stretch flex-wrap rounded-b-none bg-base-100 p-3 pb-0 shadow-none;
+    @apply card relative z-10 flex items-stretch flex-wrap rounded-b-none bg-neutral-100 p-3 pb-0 shadow-none;
 
     li {
       @apply flex;
 
       a {
-        @apply -mb-px flex items-center text-center rounded-t p-3 text-base hover:text-primary leading-none;
+        @apply -mb-px flex items-center text-center rounded-t p-3 text-neutral hover:text-primary leading-none;
 
         &.active {
-          @apply z-20 border border-b-0 bg-base-0 p-3 text-base;
+          @apply z-20 border border-b-0 bg-neutral-0 p-3 text-neutral;
         }
       }
 
       &.selected {
         a {
-          @apply z-20 border border-b-0 bg-base-0 p-3 text-base;
+          @apply z-20 border border-b-0 bg-neutral-0 p-3 text-neutral;
         }
       }
     }

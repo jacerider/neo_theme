@@ -15,7 +15,7 @@
     .ui-button-icon.ui-icon.ui-icon-closethick {
       background-image: none;
 
-      @apply left-0 top-0 m-0 flex h-6 w-6 items-center justify-center rounded bg-base-0 indent-0;
+      @apply left-0 top-0 m-0 flex h-6 w-6 items-center justify-center rounded bg-neutral-0 indent-0;
       &:before {
         @apply icon-times text-lg text-primary-800;
       }
@@ -27,7 +27,7 @@
   }
 
   .ui-dialog-buttonpane {
-    @apply m-0 flex items-center rounded-none rounded-b border-t bg-base-100 px-6 py-3 text-base text-primary-content;
+    @apply m-0 flex items-center rounded-none rounded-b border-t bg-neutral-100 px-6 py-3 text-primary-content;
 
     .ui-dialog-buttonset {
       @apply order-2 ml-auto pl-form-item;

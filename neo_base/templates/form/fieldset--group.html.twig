@@ -2,10 +2,10 @@
 
 {%
   set classes = [
-    'bg-form-item-base-50',
+    'bg-form-item-neutral-50',
     'text-form-item-label',
     'form--item',
-    neo_style == 'default' ? 'border border-form-item-base-200',
+    neo_style == 'default' ? 'border border-form-item-neutral-200',
     legend.title is empty or description_display == 'before' and description.content is empty ? 'pt-0',
   ]
 %}
@@ -19,7 +19,7 @@
 %}
 {%
   set legend_span_classes = [
-    'text-base',
+    'text-neutral',
     'p-form-item',
     '[&>.form-item]:my-0',
     neo_size == 'xl' ? 'font-bold text-xl',

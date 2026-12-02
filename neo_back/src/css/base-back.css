@@ -9,9 +9,9 @@
 @import "./components/view/view.css";
 
 /* The admin's depth and light. Every value resolves through the site's own
-   tokens, so each site's admin is shadowed in its own base colour rather than
-   in a neutral grey: `--color-shadow-*` is neo_color's shadow ramp, taken from
-   the base pallet and kept darker than the surface in any scheme.
+   tokens, so each site's admin is shadowed in its own neutral palette rather
+   than in a stock grey: `--color-shadow-*` is neo_color's shadow ramp, taken from
+   the neutral pallet and kept darker than the surface in any scheme.
 
    The edge shading is exposed so a site can deepen or drop it from its own
    back theme without touching the gradient itself. */
@@ -42,7 +42,7 @@ html {
 }
 
 body {
-  @apply relative z-0 text-base font-normal;
+  @apply relative z-0 text-neutral font-normal;
 }
 
 /* The shading is its own fixed layer rather than the wrapper's background, so
@@ -59,9 +59,9 @@ body {
    Each edge falloff carries a color hint that puts its midpoint close to the
    edge, so the shade drops away quickly and then trails off, rather than
    fading evenly across the whole run. The two sides mirror each other, and
-   nothing else tints the canvas: it is the base colour throughout. */
+   nothing else tints the canvas: it is the neutral colour throughout. */
 .page-wrapper {
-  @apply bg-base-50;
+  @apply bg-neutral-50;
   isolation: isolate;
 
   &::before {
@@ -78,7 +78,7 @@ body {
       linear-gradient(to right, var(--neo-canvas-edge), 0.25rem, transparent 1rem),
       linear-gradient(to left, var(--neo-canvas-edge), 0.25rem, transparent 1rem),
       linear-gradient(to right, var(--neo-canvas-vignette), 1.5%, transparent 6%, transparent 94%, 98.5%, var(--neo-canvas-vignette)),
-      rgb(var(--color-base-50));
+      rgb(var(--color-neutral-50));
   }
 
   /* A modal that blurs the page (neo_modal's body blur, which the toolbar's
@@ -143,11 +143,11 @@ body {
     @apply p-0 my-1 neo-size-xs:my-0.5;
 
     .field--label {
-      @apply inline-block rounded px-2 py-0.5 text-xs bg-base-200 text-base-700;
+      @apply inline-block rounded px-2 py-0.5 text-xs bg-neutral-200 text-neutral-700;
     }
 
     > .form-label {
-      @apply inline-block rounded px-2 py-0.5 font-normal text-xs bg-base-200 text-base-700;
+      @apply inline-block rounded px-2 py-0.5 font-normal text-xs bg-neutral-200 text-neutral-700;
     }
 
     &.field--label-inline {

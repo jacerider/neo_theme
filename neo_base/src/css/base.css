@@ -83,7 +83,7 @@
     /*
       Default text color for a scheme region. Unstyled text inside a scheme
       uses the scheme's readable foreground (--text-color-default =
-      base-0-content), mirroring the default border below. It is inherited and
+      neutral-0-content), mirroring the default border below. It is inherited and
       in @layer base, so any text-* utility (or explicit color) on a descendant
       overrides it cleanly — directly-set always beats inherited. bg-default
       stays an explicit opt-in, so this only sets text color, never a surface
@@ -93,10 +93,10 @@
     --color-form-item-primary: var(--form-item-primary);
     --color-form-item-primary-active: var(--form-item-primary-active);
     --color-form-item-primary-content: var(--form-item-primary-content);
-    --color-form-item-base: var(--form-item-base);
-    --color-form-item-base-50: var(--form-item-base-50);
-    --color-form-item-base-100: var(--form-item-base-100);
-    --color-form-item-base-200: var(--form-item-base-200);
+    --color-form-item-neutral: var(--form-item-neutral);
+    --color-form-item-neutral-50: var(--form-item-neutral-50);
+    --color-form-item-neutral-100: var(--form-item-neutral-100);
+    --color-form-item-neutral-200: var(--form-item-neutral-200);
     --color-form-item-accent: var(--form-item-accent);
     --color-form-item-content: var(--form-item-content);
     --color-form-item-label: var(--form-item-label);
@@ -106,50 +106,51 @@
     --color-form-item-help-icon-border: var(--form-item-help-icon-border);
     --color-form-item-help-icon-bg: var(--form-item-help-icon-bg);
     --color-form-item-invalid: var(--form-item-invalid);
-    --color-form-item-base-invalid: var(--form-item-base-invalid);
+    --color-form-item-neutral-invalid: var(--form-item-neutral-invalid);
     --color-form-item-border-invalid: var(--form-item-border-invalid);
     --color-form-item-range-track: var(--form-item-range-track);
     --color-form-item-range-thumb: var(--form-item-range-thumb);
-    --form-item-border: rgba(var(--color-base-300));
-    --form-item-border-hover: rgba(var(--color-base-400));
-    --form-item-border-focus: rgba(var(--color-base-400));
+    --form-item-border: rgba(var(--color-neutral-300));
+    --form-item-border-hover: rgba(var(--color-neutral-400));
+    --form-item-border-focus: rgba(var(--color-neutral-400));
     --form-item-primary: rgb(var(--color-primary-500));
     --form-item-primary-active: rgb(var(--color-primary-600));
     --form-item-primary-content: rgb(var(--color-primary-500-content));
-    --form-item-base: rgb(var(--color-base-0));
-    --form-item-base-50: rgb(var(--color-base-50));
-    --form-item-base-100: rgb(var(--color-base-100));
-    --form-item-base-200: rgb(var(--color-base-200));
-    --form-item-accent: rgb(var(--color-base-300));
-    --form-item-content: rgb(var(--color-base-900));
-    --form-item-label: rgb(var(--color-base-600));
-    --form-item-placeholder: rgb(var(--color-base-600));
-    --form-item-description: rgb(var(--color-base-500));
-    /* These two resolve to other form-item tokens rather than to a base shade,
+    --form-item-neutral: rgb(var(--color-neutral-0));
+    --form-item-neutral-50: rgb(var(--color-neutral-50));
+    --form-item-neutral-100: rgb(var(--color-neutral-100));
+    --form-item-neutral-200: rgb(var(--color-neutral-200));
+    --form-item-accent: rgb(var(--color-neutral-300));
+    --form-item-content: rgb(var(--color-neutral-900));
+    --form-item-label: rgb(var(--color-neutral-600));
+    --form-item-placeholder: rgb(var(--color-neutral-600));
+    --form-item-description: rgb(var(--color-neutral-500));
+    /* These two resolve to other form-item tokens rather than to a neutral shade,
        so they only need re-declaring here to pick up the scheme's values of
        those. Kept beside the rest for the same reason the others are. */
     --form-item-help-icon: var(--form-item-description);
     --form-item-help-icon-hover: var(--form-item-primary);
     --form-item-help-icon-border: var(--form-item-border);
-    --form-item-help-icon-bg: var(--form-item-base);
+    --form-item-help-icon-bg: var(--form-item-neutral);
     --form-item-ring: rgb(var(--color-primary-600));
     --form-item-border-invalid: rgb(var(--color-alert-500));
     --form-item-ring-invalid: rgb(var(--color-alert-600));
-    --form-item-base-invalid: rgb(var(--color-alert-50));
+    --form-item-neutral-invalid: rgb(var(--color-alert-50));
     --form-item-invalid: rgb(var(--color-alert-600));
-    --form-item-range-track: var(--form-item-base-200);
+    --form-item-range-track: var(--form-item-neutral-200);
     --form-item-range-thumb: var(--form-item-primary);
     /*
-      Button base defaults reference base-* shades. Their :root values resolve
-      var(--color-base-*) at the document root, so the resolved color inherits
-      and ignores a scheme's re-scoped base palette (e.g. the base `.btn` /
-      `.btn-outline` show the global base color on a colorized scheme). Re-declare
-      them here so they re-resolve against the scheme's base shades.
+      Button base defaults reference neutral-* shades. Their :root values resolve
+      var(--color-neutral-*) at the document root, so the resolved color inherits
+      and ignores a scheme's re-scoped neutral palette (e.g. the plain `.btn` /
+      `.btn-outline` show the global neutral color on a colorized scheme).
+      Re-declare them here so they re-resolve against the scheme's neutral
+      shades.
     */
-    --btn-bg-color: rgb(var(--color-base-500));
-    --btn-bg-color-hover: rgb(var(--color-base-700));
-    --btn-content-color: rgb(var(--color-base-500-content));
-    --btn-content-color-hover: rgb(var(--color-base-700-content));
+    --btn-bg-color: rgb(var(--color-neutral-500));
+    --btn-bg-color-hover: rgb(var(--color-neutral-700));
+    --btn-content-color: rgb(var(--color-neutral-500-content));
+    --btn-content-color-hover: rgb(var(--color-neutral-700-content));
   }
 
   *,::after,::before,::backdrop,::file-selector-button {

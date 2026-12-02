@@ -84,14 +84,14 @@
   }
 
   .office-hours-more-label {
-    @apply text-right text-xs font-normal text-base-500;
+    @apply text-right text-xs font-normal text-neutral-500;
   }
 
   /* On a holiday the date is the row header; the weekday above it is a
      reading aid, and the "Closed" marker sits beside it. */
   tr.office-hours-slot--exception {
     .office-hours-label {
-      @apply mb-1 inline-block text-xs font-normal text-base-500;
+      @apply mb-1 inline-block text-xs font-normal text-neutral-500;
     }
   }
 
@@ -105,7 +105,7 @@
 
   tr.is-closed {
     .office-hours-closed {
-      @apply badge mt-1 block w-fit bg-base-200 px-1.5 text-base-700;
+      @apply badge mt-1 block w-fit bg-neutral-200 px-1.5 text-neutral-700;
     }
 
     &.office-hours-slot--exception .office-hours-closed {

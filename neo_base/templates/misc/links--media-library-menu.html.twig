@@ -1,5 +1,5 @@
 {# {% if links -%}
-  <div{{ attributes.addClass('flex flex-col whitespace-nowrap md:flex-row gap-px border-b mb-form-item bg-base-100 p-4 pb-0 rounded-t') }}>
+  <div{{ attributes.addClass('flex flex-col whitespace-nowrap md:flex-row gap-px border-b mb-form-item bg-neutral-100 p-4 pb-0 rounded-t') }}>
     {%- for item in links -%}
       {%- if item.link -%}
         {{ item.link|neo_class('btn is-active:btn-primary rounded-b-none') }}

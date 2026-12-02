@@ -140,7 +140,7 @@ function neo_back_preprocess_commerce_order__admin(array &$variables) {
   /** @var \Drupal\commerce_order\Entity\OrderInterface $order */
   $order = $variables['order_entity'];
   $variables['meta_color'] = match($order->getState()->getId()) {
-    'draft' => 'bg-base-500 text-base-500-content',
+    'draft' => 'bg-neutral-500 text-neutral-500-content',
     'canceled' => 'bg-error-500 text-error-500-content',
     default => 'bg-success-500 text-success-500-content',
   };
@@ -214,9 +214,9 @@ function neo_back_form_meta(&$form, FormStateInterface $form_state, EntityInterf
       if ($entity->isNew()) {
         $form['meta']['published']['#access'] = TRUE;
         $form['meta']['published']['#markup'] = neo_icon('Draft');
-        $form['meta']['published']['#wrapper_attributes']['class'][] = 'bg-base-100';
-        $form['meta']['published']['#wrapper_attributes']['class'][] = 'text-base-700';
-        $form['meta']['published']['#wrapper_attributes']['class'][] = 'border-base-300';
+        $form['meta']['published']['#wrapper_attributes']['class'][] = 'bg-neutral-100';
+        $form['meta']['published']['#wrapper_attributes']['class'][] = 'text-neutral-700';
+        $form['meta']['published']['#wrapper_attributes']['class'][] = 'border-neutral-300';
       }
       elseif ($entity instanceof EntityPublishedInterface) {
         if ($entity instanceof EntityPublishedInterface && $entity->isPublished()) {

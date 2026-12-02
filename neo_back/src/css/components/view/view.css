@@ -10,7 +10,7 @@
 .view-footer {
   &:not(:has(div)):not(:has(a)),
   .view-result {
-    @apply card bg-base-0 p-2 text-xs text-base-700;
+    @apply card bg-neutral-0 p-2 text-xs text-neutral-700;
   }
 
   &:not(:has(*)) {

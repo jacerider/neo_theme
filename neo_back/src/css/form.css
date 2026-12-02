@@ -36,7 +36,7 @@ details.details {
   }
 
   &[open] > summary {
-    @apply border-form-item-base-200;
+    @apply border-form-item-neutral-200;
   }
 }
 
@@ -91,7 +91,7 @@ fieldset:not(:has(> .fieldset--content)) > legend {
   }
 
   + .fieldset-wrapper {
-    @apply border-t border-form-item-base-200 rounded-none pt-3 mt-3;
+    @apply border-t border-form-item-neutral-200 rounded-none pt-3 mt-3;
   }
 }
 
@@ -136,13 +136,13 @@ fieldset:not(:has(> .fieldset--content)) > legend {
    chrome and let the surface's padding be the gutter. */
 .layout-entity-form--main .horizontal-tabs {
   .horizontal-tabs-list {
-    @apply gap-1 rounded-none border-0 border-b border-base-200 bg-transparent p-0;
+    @apply gap-1 rounded-none border-0 border-b border-neutral-200 bg-transparent p-0;
     box-shadow: none;
 
     li a,
     li a.active,
     li.selected a {
-      @apply relative rounded-none border-0 bg-transparent px-3 py-3.5 font-medium text-base-600 hover:text-primary;
+      @apply relative rounded-none border-0 bg-transparent px-3 py-3.5 font-medium text-neutral-600 hover:text-primary;
       box-shadow: none;
       transition: color 0.2s ease;
 
@@ -309,7 +309,7 @@ form,
 }
 
 .machine-name-label {
-  @apply text-base-600;
+  @apply text-neutral-600;
 }
 
 .machine-name-value {
@@ -321,7 +321,7 @@ form,
 }
 
 .fake-checkbox {
-  @apply relative z-10 h-6 w-10 rounded-full border-2 checked:border-base-400 checked:bg-base-400;
+  @apply relative z-10 h-6 w-10 rounded-full border-2 checked:border-neutral-400 checked:bg-neutral-400;
 }
 
 /* Menu tree module support. */
@@ -330,7 +330,7 @@ form,
 }
 
 .menu-tree__tree .toggle-collapse .action-link {
-  @apply block h-1 w-1 overflow-hidden whitespace-nowrap text-base-700;
+  @apply block h-1 w-1 overflow-hidden whitespace-nowrap text-neutral-700;
 }
 
 .menu-tree__tree .toggle-collapse.expand .action-link--icon-expand {

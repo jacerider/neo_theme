@@ -1,6 +1,6 @@
 .block-admin-display-form {
   .region-title {
-    @apply bg-base-100;
+    @apply bg-neutral-100;
 
     td {
       @apply mb-3 mt-6 text-xl font-semibold text-black;

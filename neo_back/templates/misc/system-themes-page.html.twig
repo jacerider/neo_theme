@@ -47,15 +47,15 @@
           {%
             set theme_classes = [
               'theme',
-              theme.is_default ? 'theme--default border-base-400',
-              theme.is_admin ? 'theme--admin border-base-400',
-              not theme.is_default and not theme.is_admin ? 'border-base-200',
+              theme.is_default ? 'theme--default border-neutral-400',
+              theme.is_admin ? 'theme--admin border-neutral-400',
+              not theme.is_default and not theme.is_admin ? 'border-neutral-200',
             ]
           %}
           {%
             set title_classes = [
               theme.is_default ? 'text-black',
-              not theme.is_default ? 'text-base',
+              not theme.is_default ? 'text-neutral',
             ]
           %}
           <div{{ theme.attributes.addClass('card p-6 [&_a]:text-primary-500 [&_a:hover]:text-primary-700 [&_ul]:flex [&_li]:mt-4 [&_li]:mr-4 [&_a]:text-sm [&_a]:font-bold', theme_classes) }}>
@@ -74,7 +74,7 @@
               <div class="text-sm">{{ theme.description }}</div>
               {% if theme.module_dependencies %}
                 <div class="theme--requires">
-                  {{ 'Requires: @module_dependencies'|t({'@module_dependencies': theme.module_dependencies|neo_class(['flex', 'text-xs', 'text-base-500'])|render}) }}
+                  {{ 'Requires: @module_dependencies'|t({'@module_dependencies': theme.module_dependencies|neo_class(['flex', 'text-xs', 'text-neutral-500'])|render}) }}
                 </div>
               {% endif %}
               {# Display operation links if the theme is compatible. #}

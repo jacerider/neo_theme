@@ -19,7 +19,7 @@ table .permission {
 
 .field-ui-overview{
   .field-plugin-summary {
-    @apply text-xs text-base-600 lg:min-w-40;
+    @apply text-xs text-neutral-600 lg:min-w-40;
   }
 
   .field-plugin-settings-edit-wrapper {
@@ -48,11 +48,11 @@ table .permission {
 }
 
 .field-ui-secondary-text {
-  @apply text-xs text-base-400;
+  @apply text-xs text-neutral-400;
 }
 
 .field-ui-pill {
-  @apply badge bg-base-500 text-base-500-content;
+  @apply badge bg-neutral-500 text-neutral-500-content;
 }
 
 .views-ui-view-displays {
@@ -60,7 +60,7 @@ table .permission {
     @apply list-disc pl-4;
 
     li {
-      @apply text-base-700;
+      @apply text-neutral-700;
     }
   }
 }

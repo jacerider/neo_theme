@@ -39,7 +39,7 @@
     'block',
     'text-sm',
     'font-medium',
-    'text-base',
+    'text-neutral',
     'px-4',
     'py-2',
     'border',
@@ -49,9 +49,9 @@
 %}
 {%
   set info_classes = info_classes is defined ? info_classes : [
-    'bg-base-50',
-    'text-base-50-content',
-    'border-base-200',
+    'bg-neutral-50',
+    'text-neutral-50-content',
+    'border-neutral-200',
   ]
 %}
 {%
@@ -64,9 +64,9 @@
 %}
 {%
   set item_classes = item_classes is defined ? item_classes : [
-    'hover:bg-base-100',
+    'hover:bg-neutral-100',
     'hover:text-primary-500',
-    'hover:text-base-100-content',
+    'hover:text-neutral-100-content',
     'focus:ring-primary-600',
     'focus:text-primary-700',
   ]
@@ -101,7 +101,7 @@
           {% else %}
             {% set title = 'Go to page @key'|t({'@key': key}) %}
           {% endif %}
-          <a href="{{ item.href }}" title="{{ title }}"{{ item.attributes.addClass(base_info_classes, info_classes, base_item_classes, item_classes, current == key ? 'bg-primary-200 text-base-700 border-primary-300 z-10' : '')|without('href', 'title') }}>
+          <a href="{{ item.href }}" title="{{ title }}"{{ item.attributes.addClass(base_info_classes, info_classes, base_item_classes, item_classes, current == key ? 'bg-primary-200 text-neutral-700 border-primary-300 z-10' : '')|without('href', 'title') }}>
             <span class="visually-hidden">
               {{ 'Page'|t }}
             </span>

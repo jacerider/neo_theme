@@ -70,12 +70,12 @@
       outline: none;
 
       &::-webkit-slider-thumb {
-        box-shadow: 0 0 0 var(--form-item-ring-offset) var(--form-item-base),
+        box-shadow: 0 0 0 var(--form-item-ring-offset) var(--form-item-neutral),
           0 0 0 calc(var(--form-item-ring-width) + var(--form-item-ring-offset)) var(--form-item-ring);
       }
 
       &::-moz-range-thumb {
-        box-shadow: 0 0 0 var(--form-item-ring-offset) var(--form-item-base),
+        box-shadow: 0 0 0 var(--form-item-ring-offset) var(--form-item-neutral),
           0 0 0 calc(var(--form-item-ring-width) + var(--form-item-ring-offset)) var(--form-item-ring);
       }
     }

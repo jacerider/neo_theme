@@ -22,13 +22,13 @@
     <thead>
       <tr>
         {% for header in headers %}
-          <th{{ header.attributes.addClass('table--cell', 'bg-base-100 border font-light text-sm px-4 py-3 text-base-400 text-left whitespace-nowrap') }}>{{ header.data }}</th>
+          <th{{ header.attributes.addClass('table--cell', 'bg-neutral-100 border font-light text-sm px-4 py-3 text-neutral-400 text-left whitespace-nowrap') }}>{{ header.data }}</th>
         {% endfor %}
       </tr>
     </thead>
-    <tbody class="bg-base-0">
+    <tbody class="bg-neutral-0">
       {% for row in rows %}
-        <tr{{ row.attributes.addClass('border border-base-100 hover:bg-base-50 transition') }}>
+        <tr{{ row.attributes.addClass('border border-neutral-100 hover:bg-neutral-50 transition') }}>
           <td class="p-4 views-ui-view-name td--name style--heading" data-drupal-selector="views-table-filter-text-source">
             {{ icon(null, row.data.view_name.data['#plain_text'])|icon_prefix(['entity', 'admin']) }}
           </td>
