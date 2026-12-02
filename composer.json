@@ -21,6 +21,7 @@
     "jacerider/neo": "^1.0.139",
     "jacerider/neo_twig": "^1",
     "jacerider/neo_icon": "^1",
-    "jacerider/neo_font": "^1"
+    "jacerider/neo_font": "^1",
+    "jacerider/neo_color": "^2"
   }
 }

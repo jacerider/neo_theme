@@ -21,7 +21,7 @@ no `base-*` utilities. neo_base, neo_back and neo_front move with it (`bg-neutra
   - Removed from the dialog button pane, where `text-primary-content` always overrode it.
 - `hover:text-base-content-100` in neo_base's mini pager, a class that never existed, is
   `hover:text-neutral-100-content`, the ink for the `hover:bg-neutral-100` beside it.
-- Needs neo_color 2.0.
+- Requires `jacerider/neo_color: ^2`.
 
 ## A page opened at an anchor lands below the fixed header
 
