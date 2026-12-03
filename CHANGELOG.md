@@ -1,5 +1,14 @@
 # Changelog
 
+## A nested fieldset can keep its card
+
+neo_back flattens a fieldset placed directly inside another one into a row of its parent. Add the
+`fieldset--card` class to a nested fieldset's `#attributes` to keep its border and title row:
+
+```php
+'#attributes' => ['class' => ['fieldset--card']],
+```
+
 ## The `base` palette is `neutral`, and so are the form field colours (with neo_color 2.0)
 
 **Breaking.** neo_color 2.0 renamed its `base` palette and scheme role to `neutral` and generates

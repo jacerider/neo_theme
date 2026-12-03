@@ -54,8 +54,12 @@ fieldset:not(:has(> .fieldset--content)) > legend {
 /* A card inside a card is noise. A nested fieldset is a *row* of its parent,
    not a separate object, so it drops the card chrome and keeps only a hairline
    to separate it from the row above. Border, fill and radius are spent on the
-   outermost object, which is what makes the nesting legible at a glance. */
-.fieldset--content > .fieldset-wrapper {
+   outermost object, which is what makes the nesting legible at a glance.
+
+   A group that does need its own frame opts out with the `fieldset--card` class
+   in its `#attributes`. `:where()` keeps the opt-out from raising the
+   specificity of these rules. */
+.fieldset--content > .fieldset-wrapper:where(:not(.fieldset--card)) {
   @apply border-0 bg-transparent rounded-none;
 
   > fieldset > legend {
@@ -90,7 +94,7 @@ fieldset:not(:has(> .fieldset--content)) > legend {
     @apply p-0;
   }
 
-  + .fieldset-wrapper {
+  + .fieldset-wrapper:where(:not(.fieldset--card)) {
     @apply border-t border-form-item-neutral-200 rounded-none pt-3 mt-3;
   }
 }
