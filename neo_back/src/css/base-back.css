@@ -119,6 +119,12 @@ body {
   display: inline-block;
 }
 
+/* An entity page can be titled with its rendered label field, a <div>. Inline,
+   so it stays beside the icon instead of starting a line of its own. */
+.block--back-page-title h1 .neo-icon-label > .field {
+  display: inline;
+}
+
 @layer base {
 
   .region--content {

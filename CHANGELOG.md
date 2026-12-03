@@ -9,6 +9,12 @@ neo_back flattens a fieldset placed directly inside another one into a row of it
 '#attributes' => ['class' => ['fieldset--card']],
 ```
 
+## A custom entity's page title stays beside its icon
+
+**The admin page title of an entity whose label renders as a field dropped below its icon.** Core
+titles such a page with the field's own `<div>`, which started a new line once the title's label
+became inline (1.1.16). It is inline too now.
+
 ## The `base` palette is `neutral`, and so are the form field colours (with neo_color 2.0)
 
 **Breaking.** neo_color 2.0 renamed its `base` palette and scheme role to `neutral` and generates
