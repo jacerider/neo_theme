@@ -106,6 +106,39 @@
             .find('> tr.draggable, > tbody > tr.draggable'),
         ).forEach(createItemWrapBoundaries);
       });
+
+      /**
+       * Lifts the "Show row weights" toggle out of the bordered scroller.
+       *
+       * Core puts the toggle straight before the table, which in table.html.twig
+       * is inside .table--inner. That box draws the table's side borders and
+       * leaves the top edge to the header cells, so the toggle sat in a strip
+       * above the header with a border down each side and none across the top.
+       * Moved to the head of .table--wrapper, it reads as a control above the
+       * table instead. Core keeps its own reference to the button, so where the
+       * wrapper sits does not matter to it.
+       *
+       * @param {HTMLElement} table
+       *   A draggable table.
+       */
+      const liftToggle = (table) => {
+        const toggle = table.previousElementSibling;
+        const inner = table.parentElement;
+        const wrapper = inner?.parentElement;
+        if (
+          toggle?.matches('.tabledrag-toggle-weight-wrapper') &&
+          inner.matches('.table--inner') &&
+          wrapper?.matches('.table--wrapper')
+        ) {
+          wrapper.prepend(toggle);
+        }
+      };
+
+      Object.keys(settings.tableDrag || {}).forEach((base) => {
+        once('neoTabledragToggle', $(context).find(`#${base}`)).forEach(
+          liftToggle,
+        );
+      });
     },
   };
   $.extend(Drupal.tableDrag.prototype.row.prototype, {

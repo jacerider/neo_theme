@@ -455,12 +455,10 @@ table {
   @apply sticky left-4 inline-block;
 }
 
+/* tabledrag.js lifts this out of .table--inner to the head of .table--wrapper,
+   so it sits above the table's bordered box rather than inside it. */
 .tabledrag-toggle-weight-wrapper {
   @apply relative flex justify-end;
-
-  .table--header + .table--inner & {
-    @apply bg-neutral-0 border-b;
-  }
 
   .tabledrag-toggle-weight {
     @apply text-neutral-100-content/60 hover:text-neutral-100-content mb-0 rounded-t px-2 py-1 text-xs transition-opacity;
@@ -600,6 +598,14 @@ table {
    --------------------------------------------------------------------------- */
 
 .table--sticky {
+  /* A formatting context of its own, so the clone's lead margin stays inside.
+     The clone is the wrapper's first child whenever nothing precedes it, and
+     its top margin then collapsed through the wrapper's own: the larger of the
+     two won rather than the two adding up, and the negative bottom margin that
+     cancels the lead took the wrapper's mt-6 with it. The table rose that far
+     and sat flush against whatever came before it. */
+  display: flow-root;
+
   .table--header {
     /* No top border: the cloned th cells already draw that edge, the way they
        do on a table without a sticky header, and a second one stacked on it
