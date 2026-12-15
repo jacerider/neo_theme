@@ -226,8 +226,14 @@ table {
     @apply text-xs text-neutral-500;
   }
 
+  /* A Views table column set to Align: Center. Core used to print
+     views-align-center on the cell and now prints text-align-center. That
+     class is also CKEditor's paragraph alignment, so it only counts on a
+     cell: a centred paragraph inside a cell must not shrink the column. */
   .align--center,
-  .views-align-center {
+  .views-align-center,
+  td.text-align-center,
+  th.text-align-center {
     @apply text-center;
 
     > div {
@@ -236,7 +242,9 @@ table {
   }
 
   .size--min,
-  .views-align-center {
+  .views-align-center,
+  td.text-align-center,
+  th.text-align-center {
     width: 1%;
     white-space: nowrap;
   }
