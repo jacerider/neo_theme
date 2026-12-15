@@ -27,12 +27,24 @@
    * Core's drupal.displace announces it with jQuery's trigger(), which never
    * reaches an addEventListener() listener; without jQuery on the page it can
    * only arrive as a native event. So listen natively always, and through
-   * jQuery too when the page has it. jQuery is looked up, never required: core
-   * loads it unaggregated at weight -20, ahead of any script of ours.
+   * jQuery too when the page has it.
+   *
+   * jQuery is looked up, never required -- and it is looked up again once the
+   * document has been parsed, because it may not have loaded yet. Neither
+   * library depends on core/jquery any more, so nothing orders it ahead of
+   * them: on an admin page it can arrive well after this script, and checking
+   * only now bound no jQuery listener at all. Every announcement then went past
+   * unheard, so no sticky element was ever marked `is-stuck`. Every classic
+   * script has run by DOMContentLoaded. When this script loads ahead of
+   * drupal.init.js -- the case that broke -- the binding also lands ahead of the
+   * behaviors it attaches there, so their first announcement is heard.
    */
   function onViewportOffsetChange(handler: () => void, namespace: string): void {
     document.addEventListener(VIEWPORT_OFFSET_CHANGE, () => handler());
-    if (typeof jQuery !== 'undefined') {
+    const bindJquery = (): void => {
+      if (typeof jQuery === 'undefined') {
+        return;
+      }
       jQuery(document).on(`${VIEWPORT_OFFSET_CHANGE}.${namespace}`, (event) => {
         // A native dispatch reaches jQuery's handler too, as originalEvent.
         // The native listener above has already run for that one.
@@ -40,6 +52,12 @@
           handler();
         }
       });
+    };
+    if (typeof jQuery !== 'undefined' || document.readyState !== 'loading') {
+      bindJquery();
+    }
+    else {
+      document.addEventListener('DOMContentLoaded', bindJquery, {once: true});
     }
   }
 
