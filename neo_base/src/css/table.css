@@ -15,14 +15,45 @@ table {
     @apply transition-colors;
   }
 
-  /* Core styles .indentation in system/base's tabledrag.module.css, which
-     neo_base removes, and tabledrag.css only arrives with core's tabledrag.
-     A hierarchy shown without it (a taxonomy overview for someone who may
-     not reorder terms) still prints one .indentation per level, and left as
-     a plain block div each one pushed the name down a line. Draggable rows
-     are left to tabledrag.css. */
-  tr:not(.draggable) .indentation {
-    @apply float-left w-6;
+  /* Hierarchies (taxonomy overview, menu admin), draggable or not. Core
+     styles .indentation in system/base's tabledrag.module.css, which neo_base
+     removes, so it lives here rather than in tabledrag.css, which only loads
+     for people who may reorder. Every level is one fixed step. The float is
+     load-bearing: core measures one step as the offset between two
+     indentations in a bare test cell, and stacked blocks measure zero. The
+     margin and padding reset undoes core/drupal.tabledrag's own
+     tabledrag.module.css, which would otherwise make that step 20px on a
+     24px indent and let the row lag the pointer while dragging. */
+  .indentation {
+    @apply float-start m-0 h-5 w-6 flex-none p-0;
+  }
+
+  /* The step next to the name carries a turn arrow, which lands under the
+     start of the parent's name. */
+  .indentation:not(:has(~ .indentation)) {
+    @apply bg-current opacity-40;
+
+    mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M15 10l5 5-5 5'/%3e%3cpath d='M4 4v7a4 4 0 0 0 4 4h12'/%3e%3c/svg%3e")
+      left center / 1rem no-repeat;
+  }
+
+  /* Children sit in one compact block under their parent: no divider above
+     them, so the lines only fall between top-level groups. */
+  tbody tr:has(.indentation) {
+    border-top-style: hidden;
+
+    > td {
+      @apply py-2.5;
+    }
+
+    > td:has(.indentation) {
+      @apply font-medium;
+    }
+  }
+
+  /* Pull the parent tight to its first child to match the sibling rhythm. */
+  tbody tr:has(+ tr .indentation) > td {
+    @apply pb-2.5;
   }
 
   th {

@@ -167,13 +167,17 @@
      * wrapper. This function fires immediately after an indent is added, which
      * moves the indent into that wrapper.
      *
+     * Core prepends the indent to the first cell. Claro marks that cell
+     * .tabledrag-cell; neo does not, so match the cell itself. Left outside,
+     * the indent sat in front of the handle instead of after it.
+     *
      * @see Drupal.tableDrag.prototype.row.prototype.indent
      *
      * @todo this may be removable as part of https://drupal.org/node/3083044
      */
     onIndent() {
       $(this.table)
-        .find('.tabledrag-cell > .js-indentation')
+        .find('> tbody > tr.draggable > td:first-of-type > .js-indentation')
         .each((index, indentToMove) => {
           const $indentToMove = $(indentToMove);
           const $cellContent = $indentToMove.siblings(
@@ -188,13 +192,17 @@
     Drupal.theme,
     /** @lends Drupal.theme */ {
       /**
-       * Constructs the table drag changed marker.
+       * Constructs one level of indentation.
+       *
+       * Matches the markup core's indentation template prints on the server,
+       * so rows indented while dragging look the same as rows that loaded
+       * indented. table.css draws the turn arrow on the level next to the name.
        *
        * @return {string}
        *   Markup for the indentation.
        */
       tableDragIndentation() {
-        return '<div class="js-indentation indentation"><svg xmlns="http://www.w3.org/2000/svg" class="tree" width="25" height="25" viewBox="0 0 25 25"><path class="tree--item tree--item-child-ltr tree--item-child-last-ltr tree--item-horizontal tree--item-horizontal-right" d="M12,12.5 H25" stroke="#888"/><path class="tree--item tree--item-child-rtl tree--item-child-last-rtl tree--item-horizontal tree--horizontal-left" d="M0,12.5 H13" stroke="#888"/><path class="tree--item tree--item-child-ltr tree--item-child-rtl tree--item-child-last-ltr tree--item-child-last-rtl tree--vertical tree--vertical-top" d="M12.5,12 v-99" stroke="#888"/><path class="tree--item tree--item-child-ltr tree--item-child-rtl tree--vertical tree--vertical-bottom" d="M12.5,12 v99" stroke="#888"/></svg></div>';
+        return '<div class="js-indentation indentation">&nbsp;</div>';
       },
 
       /**
