@@ -15,6 +15,16 @@ table {
     @apply transition-colors;
   }
 
+  /* Core styles .indentation in system/base's tabledrag.module.css, which
+     neo_base removes, and tabledrag.css only arrives with core's tabledrag.
+     A hierarchy shown without it (a taxonomy overview for someone who may
+     not reorder terms) still prints one .indentation per level, and left as
+     a plain block div each one pushed the name down a line. Draggable rows
+     are left to tabledrag.css. */
+  tr:not(.draggable) .indentation {
+    @apply float-left w-6;
+  }
+
   th {
     &.select-all {
       @apply text-center;
