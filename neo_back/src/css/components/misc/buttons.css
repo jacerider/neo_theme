@@ -22,8 +22,13 @@
    convention), outside any form: Commerce's "Add order items" and its
    dashboard links. neo_base maps these classes onto `btn` only inside forms
    and dialogs, so here they would print as bare links. One that already
-   carries a `btn` class has been styled on purpose and is left alone. */
-a.button:not([class*='btn']) {
+   carries a `btn` class has been styled on purpose and is left alone.
+
+   A fallback, so it is kept as weak as it can be: `:where()` leaves it one
+   class strong, and every place that styles these classes itself wins over
+   it (the header's actions, where Delete is a filled square; buttons in
+   tables). It still beats a plain link's colour. */
+:where(a.button):not([class*='btn']) {
   @apply btn;
 
   &.button--primary {
