@@ -201,8 +201,11 @@
     }
   }
 
+  /* Tabs, not buttons: the admin draws a view header's links as buttons
+     (neo_back's view.css), and a button's shadow would show under a tab
+     that should sit flush on the filters below it. */
   .views-display-link {
-    @apply rounded-b-none bg-neutral-100 text-neutral-0-content -mb-px py-2 px-4 is-active:bg-neutral-0 is-active:text-primary-500;
+    @apply rounded-b-none bg-neutral-100 text-neutral-0-content -mb-px py-2 px-4 shadow-none is-active:bg-neutral-0 is-active:text-primary-500;
 
     &::before {
       @apply pr-1;
