@@ -1,26 +1,57 @@
 .layout-commerce-admin {
 
+  /* The sidebar's fields: the admin's label chip (base-back.css) in a fixed
+     column and the value beside it, so every value lines up. A field set to
+     show its label above (Commerce's contact email) is laid out the same way
+     rather than dropping its value to a line of its own, and a long value
+     such as an email wraps instead of running out of the card. */
   .entity-meta {
 
     .field {
       &.field--label-above,
       &.field--label-inline {
-        @apply m-0 mb-1;
+        @apply m-0 mb-1 grid grid-cols-[7rem_minmax(0,1fr)] items-baseline gap-x-2;
+
+        /* .clearfix's pseudo-element would be a third grid cell. */
+        &::after {
+          content: none;
+        }
       }
 
       .field--label {
-        @apply inline-block rounded px-2 py-0.5 text-xs;
-        background-color: var(--form-item-neutral, rgb(var(--color-neutral-200)));
-        color: var(--form-item-content, rgb(var(--color-neutral-700)));
+        @apply justify-self-start whitespace-nowrap;
       }
 
-      &.field--label-inline {
-        @apply flex items-center;
-
-        .field--label {
-          @apply mr-2 rounded px-2 py-0.5 text-xs;
-        }
+      .field--item {
+        @apply min-w-0;
+        overflow-wrap: anywhere;
       }
+    }
+  }
+
+  /* Order activity: a log, read down the page, so it is set small and tight.
+     The date column takes only the width its content needs, and the author
+     under each date steps back. */
+  .view-commerce-activity {
+
+    th {
+      @apply px-3 py-2;
+    }
+
+    td {
+      @apply px-3 py-2 text-sm leading-snug;
+
+      p {
+        @apply m-0;
+      }
+    }
+
+    td.views-field-created {
+      @apply w-0 whitespace-nowrap;
+    }
+
+    .commerce-text--muted {
+      @apply text-xs text-neutral-500;
     }
   }
 }
