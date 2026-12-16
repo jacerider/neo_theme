@@ -29,6 +29,12 @@
     }
   }
 
+  /* "Add order items" under the order's items: a small action beside the
+     table, not the page's main call to action. */
+  .field--name-order-items a.button {
+    @apply btn-xs;
+  }
+
   /* Order activity: a log, read down the page, so it is set small and tight.
      The date column takes only the width its content needs, and the author
      under each date steps back. */
