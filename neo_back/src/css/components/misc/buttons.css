@@ -18,6 +18,27 @@
   }
 }
 
+/* A link Drupal styles as a button with its `button` classes (Claro's
+   convention), outside any form: Commerce's "Add order items" and its
+   dashboard links. neo_base maps these classes onto `btn` only inside forms
+   and dialogs, so here they would print as bare links. One that already
+   carries a `btn` class has been styled on purpose and is left alone. */
+a.button:not([class*='btn']) {
+  @apply btn;
+
+  &.button--primary {
+    @apply btn-primary;
+  }
+
+  &.button--danger {
+    @apply btn-outline-alert;
+  }
+
+  &.button--small {
+    @apply btn-sm;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .btn:active,
   .button:active {
