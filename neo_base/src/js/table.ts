@@ -196,15 +196,30 @@
     if (!wrapper) {
       return;
     }
-    // Compare against the wrapper rather than the scroll container: once
-    // .table--overflow lands, .table--inner gains a border that shrinks its
-    // clientWidth and would hold the condition true on its own. The epsilon
-    // keeps the two from flapping at the boundary.
-    const tableWidth = table.getBoundingClientRect().width;
-    const hasOverflow = tableWidth > wrapper.clientWidth + 1;
+    // The question is asked differently on each side of the switch, because
+    // .table--overflow changes the very widths it is decided from: it strips
+    // the borders off the table's outer edges, narrowing the table by up to
+    // 2px. Asked the same way both times, a table whose natural width falls in
+    // that band overflows, is narrowed until it fits, loses the class, gets its
+    // borders back and overflows again -- every frame, for as long as the page
+    // is open, with a ResizeObserver loop error each time.
+    //
+    // Unflagged, the table is measured against the wrapper rather than the
+    // scroll container, which only gains its border once the class lands. The
+    // epsilon absorbs sub-pixel noise.
+    //
+    // Flagged, the table stretches to fill .table--inner, so it overflows
+    // exactly while its content is wider than that scrollport. The scrollport
+    // is narrower than the wrapper by its own left and right borders, which are
+    // as wide as the edge borders the class stripped, so a table that fits it
+    // still fits the wrapper once those borders return, and the two answers
+    // leave a gap between them that nothing can flap across.
+    const inner = table.closest<HTMLDivElement>('.table--inner');
+    const hasOverflow = wrapper.classList.contains('table--overflow') && inner
+      ? inner.scrollWidth > inner.clientWidth
+      : table.getBoundingClientRect().width > wrapper.clientWidth + 1;
     wrapper.classList.toggle('table--overflow', hasOverflow);
 
-    const inner = table.closest<HTMLDivElement>('.table--inner');
     if (hasOverflow && inner) {
       layoutScrollbar(ensureScrollbar(wrapper, inner), inner);
     }

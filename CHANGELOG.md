@@ -1,5 +1,12 @@
 # Changelog
 
+## A table on the edge of overflowing no longer flickers
+
+**A table whose width came within 2px of its wrapper flipped between scrolling and fitting on every
+frame**, with a ResizeObserver loop error each time. `.table--overflow` strips the table's outer
+edge borders, which narrowed it until it fit, dropped the class, restored the borders and overflowed
+again. Once flagged, a table is now measured against its own scroll container, so it stays put.
+
 ## A nested fieldset can keep its card
 
 neo_back flattens a fieldset placed directly inside another one into a row of its parent. Add the
