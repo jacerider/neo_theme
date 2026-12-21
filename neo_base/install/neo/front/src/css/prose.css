@@ -47,3 +47,25 @@
   --ck-content-font-size: 1rem;
   --ck-content-font-family: var(--font-primary-family);
 }
+
+/* The editor's Horizontal line button, the same on the page and in the editor.
+   In the editor it replaces CKEditor's own 4px grey bar. The space goes on
+   CKEditor's wrapper rather than the line, because only the wrapper's margins
+   collapse with its neighbors', as the line's do on the page. */
+.prose hr {
+  margin-block: 2em;
+}
+
+.prose .ck-content .ck-horizontal-line {
+  margin-block: 2em;
+
+  + * {
+    margin-top: 0;
+  }
+
+  hr {
+    height: 1px;
+    margin: 0;
+    background: var(--tw-prose-hr, var(--color-border-default));
+  }
+}
